@@ -2,6 +2,52 @@
   "_readme": "Add a project by appending an object. category: research | industry | independent. Every project gets its own page at projects/<slug>.html. Optional fields set to null or [] are hidden. `image` is a path under assets/ (e.g. assets/projects/twin.png). No independent projects appear in the CVs yet; add one with category \"independent\" and the tab appears automatically.",
   "items": [
     {
+      "slug": "semworld",
+      "title": "SemWorld: Label-Free Fault Localization with a Semantic Execution World Model",
+      "category": "research",
+      "area": "Software engineering · Fault localization · World models",
+      "status": "Ongoing research",
+      "role": "Research and development",
+      "featured": true,
+      "summary": "A small world model of program execution that finds the faulty statement by how surprising its observed effect is, with no labelled bugs and 0.7 GiB of GPU memory.",
+      "description": [
+        "When a test fails, a developer needs to find the faulty statement. Large code language models find it often, but they need tens of gigabytes of GPU memory and may have memorised the benchmarks; spectrum-based methods are free, but weak on small programs. This project studies a cheaper signal: how surprised a small model is by what an executed statement did.",
+        "SemWorld is a semantic execution world model with 2.6 million trainable parameters over a frozen CodeBERT. It learns from correct programs and their mutants what a statement should do in its context, described by twelve abstract effect labels such as control flow, branch outcome, and how a written value relates to other variables. On a buggy program it scores every statement by how improbable its observed effect is. Because the score is a sum of named expectations, each ranked statement comes with the expectation it violated.",
+        "The study compares SemWorld with thirteen baselines on 161 HumanEvalFix bugs (five-fold program-level cross-validation, four training seeds) and, zero-shot, on 282 ConDefects bugs from problems published in 2024. The baselines include spectrum-based localization, a last-executed-statement prior, a count model over the same labels, Qwen2.5-Coder from 0.5B to 32B parameters, small models fine-tuned on the same mutants, and rankers trained on real bugs."
+      ],
+      "contribution": [
+        "The execution-tracing pipeline that turns each executed statement into a record of requirement, masked source, abstract runtime state, and semantic effect.",
+        "The world model and its training on correct programs and single-point mutants, with masked prediction and a contrastive margin loss.",
+        "The controlled comparison against thirteen baselines, with paired significance tests, ablations, and a per-bug failure analysis.",
+        "Measurements of explanation faithfulness and of memory, time, and energy cost."
+      ],
+      "methods": [
+        "PyTorch",
+        "CodeBERT (frozen)",
+        "Transformer encoder",
+        "Mutation-based training",
+        "Python execution tracing",
+        "HumanEvalFix",
+        "ConDefects 2024",
+        "Qwen2.5-Coder baselines",
+        "Paired significance tests"
+      ],
+      "results": [
+        "Runs in 0.7 GiB of GPU memory at inference, about 80 times less than a 32B code LLM, and trains in 2.5 GB.",
+        "Beats the spectrum-based methods Ochiai and DStar at Top-1 on both benchmarks (0.441 against 0.317 on HumanEvalFix).",
+        "On the 2024 bugs it is more accurate than every zero-shot code LLM that fits a 10 GiB GPU, and ahead of the 7B model at Top-3 (0.488 against 0.394) with about 20 times less memory.",
+        "When it ranks the fault first and the bug is visible at that statement, its explanation names a property the bug changed in 59% of cases, against 26% by chance.",
+        "The controls mark its limits: on the 2024 bugs a position prior and a count model tie it, and a fine-tuned 1.5B model and a linear ranker trained on real bugs are ahead of it at Top-1."
+      ],
+      "image": null,
+      "links": {
+        "paper": null,
+        "code": null,
+        "demo": null
+      },
+      "publication": null
+    },
+    {
       "slug": "closed-loop-digital-twin",
       "title": "Vision-Driven Closed-Loop Digital Twin for Production Lines",
       "category": "research",

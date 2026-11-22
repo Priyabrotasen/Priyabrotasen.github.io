@@ -1,6 +1,6 @@
 {
   "_readme": "Text for the Research page. Project cards on that page come from projects.json (category: research).",
-  "lede": "My research is about making learned perception dependable enough to act on. I work on detectors and trackers that drive physical systems, video models that learn the structure of a scene, and the benchmarks and calibration methods needed to know when either can be trusted.",
+  "lede": "My research is about making learned models dependable enough to act on. I work on detectors and trackers that drive physical systems, world models of video and of program execution, and the benchmarks, controls, and calibration methods needed to know when any of them can be trusted.",
   "areas": [
     {
       "title": "Vision for production systems and digital twins",
@@ -9,6 +9,10 @@
     {
       "title": "Video world models and self-supervised learning",
       "text": "Object-centric joint-embedding predictive models (JEPA) for video, with training curricula that focus on the objects a model finds hardest to predict."
+    },
+    {
+      "title": "Execution world models for software debugging",
+      "text": "Small models that learn what each executed statement should do, and localize faults by how surprising the observed behaviour is, without labelled bugs or a large GPU."
     },
     {
       "title": "Benchmarks, calibration, and evaluation",
@@ -24,6 +28,7 @@
     }
   ],
   "directions": [
+    "Execution world models for fault localization: propagating surprise along data dependencies, and testing whether the explanations help developers.",
     "Extending the closed-loop digital twin for production lines, where perception latency, tracking quality, and manipulation success are measured stage by stage on live hardware.",
     "Hard-example curricula for video world models, building on difficulty-ranked masking.",
     "Learned and hybrid monitors for drifting signal streams, with alarm rates calibrated on held-out data.",
