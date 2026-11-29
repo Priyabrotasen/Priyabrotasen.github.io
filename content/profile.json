@@ -15,6 +15,10 @@
     "location": "Georgia, USA"
   },
   "email": "psen3@students.kennesaw.edu",
+  "_extra_emails_note": "More addresses shown in the sidebar under the main email. The main `email` is still the one used by the Email me button.",
+  "extra_emails": [
+    "priyabrota.cse.kuet@gmail.com"
+  ],
   "photo": "assets/portrait.jpg",
   "site_url": "https://priyabrotasen.github.io",
   "links": {

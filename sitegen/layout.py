@@ -35,8 +35,9 @@ def sidebar(root, home):
     else:
         photo = '<div class="profile-image profile-initials" aria-hidden="true">%s</div>' % e(PROFILE["initials"])
     items = []
-    if PROFILE.get("email"):
-        items.append('<li><a href="mailto:%s">%s<span>%s</span></a></li>' % (e(PROFILE["email"]), ICONS["mail"], e(PROFILE["email"])))
+    for address in [PROFILE.get("email")] + list(PROFILE.get("extra_emails") or []):
+        if address:
+            items.append('<li><a href="mailto:%s">%s<span>%s</span></a></li>' % (e(address), ICONS["mail"], e(address)))
     for label, href, external, icon in profile_links(root):
         attrs = ' target="_blank" rel="noopener me"' if external else ""
         items.append('<li><a href="%s"%s>%s<span>%s</span></a></li>' % (e(href), attrs, icon, e(label)))
