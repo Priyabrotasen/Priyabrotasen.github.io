@@ -71,11 +71,11 @@
       "status": "published",
       "doi": "10.1109/ICECIT54077.2021.9641342",
       "url": "https://ieeexplore.ieee.org/document/9641342",
-      "pdf": "https://drive.google.com/file/d/19P6vwCpG6xd9xdMyxZZH9EiIS5uRxQ-D/view?usp=sharing",
+      "pdf": null,
       "arxiv": null,
       "code": null,
       "project_page": null,
-      "project": "memory-reliability",
+      "project": null,
       "selected": true
     }
   ],
